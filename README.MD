@@ -1,4 +1,4 @@
-# MSP-LLM: A Structured LLM Framework for Inorganic Material Synthesis Planning
+# MSP-LLM: A Structured Large Language Model Framework for Inorganic Material Synthesis Planning
 
 <p align="center">
   <a href="https://pytorch.org/">
@@ -18,7 +18,7 @@
   </a>
 </p>
 
-The official source code for **MSP-LLM: A Structured LLM Framework for Inorganic Material Synthesis Planning**, accepted at **NeurIPS 2026**.
+The official source code for **MSP-LLM: A Structured Large Language Model Framework for Inorganic Material Synthesis Planning**, accepted at **NeurIPS 2026**.
 
 Try saved predictions on the [project page](https://heewoongnoh.github.io/MSP-LLM/), or run the demo on your own GPU with the [model weights](https://huggingface.co/HeewoongNoh/Llama-3.1-8B-MSP-LLM-adapters) on Hugging Face.
 
