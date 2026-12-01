@@ -7,9 +7,20 @@
   <a href="https://nips.cc/">
     <img src="https://img.shields.io/badge/2026%20NeurIPS-blue" alt="NeurIPS 2026" />
   </a>
+  <a href="https://heewoongnoh.github.io/MSP-LLM/">
+    <img src="https://img.shields.io/badge/Project-Page-1b211e" alt="Project Page" />
+  </a>
+  <a href="https://arxiv.org/abs/2602.07543">
+    <img src="https://img.shields.io/badge/arXiv-2602.07543-b31b1b.svg" alt="arXiv" />
+  </a>
+  <a href="https://huggingface.co/HeewoongNoh/Llama-3.1-8B-MSP-LLM-adapters">
+    <img src="https://img.shields.io/badge/Hugging%20Face-Model-ffd21e" alt="Hugging Face" />
+  </a>
 </p>
 
 The official source code for **MSP-LLM: A Structured LLM Framework for Inorganic Material Synthesis Planning**, accepted at **NeurIPS 2026**.
+
+Try saved predictions on the [project page](https://heewoongnoh.github.io/MSP-LLM/), or run the demo on your own GPU with the [model weights](https://huggingface.co/HeewoongNoh/Llama-3.1-8B-MSP-LLM-adapters) on Hugging Face.
 
 ## Overview
 Material synthesis planning (MSP) remains a fundamental and underexplored bottleneck in AI-driven materials discovery, as it requires not only identifying suitable precursor materials but also designing coherent sequences of synthesis operations to realize a target material. Although several
