@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MSP-LLM · NeurIPS 2026</title>
+  <meta name="theme-color" content="#fafbf8">
+  <meta name="description" content="MSP-LLM (NeurIPS 2026) plans inorganic material synthesis with LLMs: from a target composition to precursors and a synthesis operation sequence. Try saved predictions or run it on your own GPU.">
+  <meta property="og:title" content="MSP-LLM: A Structured Large Language Model Framework for Inorganic Material Synthesis Planning">
+  <meta property="og:description" content="NeurIPS 2026. From a target composition to precursors and a synthesis operation sequence.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/figures/framework.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <script defer src="paper.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#demo">Skip to the demo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#top" aria-label="MSP-LLM, back to top">MSP-LLM</a>
+      <nav aria-label="Sections">
+        <a href="#demo">Demo</a>
+        <a class="nav-extra" href="#method">Method</a>
+        <a class="nav-extra" href="#results-section">Results</a>
+        <a class="nav-extra" href="#run-locally">Run locally</a>
+        <a class="nav-extra" href="#citation">Cite</a>
+        <a class="nav-out" href="https://github.com/HeewoongNoh/MSP-LLM" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="wrap intro-grid">
+        <div class="intro-main">
+          <p class="venue"><span>NeurIPS 2026</span><span>KAIST</span></p>
+          <h1 id="page-title">MSP-LLM</h1>
+          <p class="paper-title">A Structured Large Language Model Framework for Inorganic Material Synthesis Planning</p>
+          <p class="authors"><span>Heewoong Noh</span><span>Gyoung S. Na</span><span>Namkyeong Lee</span><span>Chanyoung Park<sup>*</sup></span></p>
+          <p class="affil">KAIST · <sup>*</sup>Corresponding author</p>
+        </div>
+        <div class="intro-side">
+          <p class="lead">Give MSP-LLM the composition of an inorganic material. It picks the precursors to start from, then proposes the synthesis operations, from mixing to sintering.</p>
+          <div class="link-row">
+            <a class="btn btn-ink" href="https://arxiv.org/abs/2602.07543" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+            <a class="btn" href="https://github.com/HeewoongNoh/MSP-LLM" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            <a class="btn" href="https://huggingface.co/HeewoongNoh/Llama-3.1-8B-MSP-LLM-adapters" target="_blank" rel="noopener noreferrer">Model ↗</a>
+            <a class="btn" href="#citation">BibTeX ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bench" id="demo" aria-labelledby="demo-title" tabindex="-1">
+      <div class="wrap">
+        <div class="bench-head">
+          <h2 id="demo-title">Try it</h2>
+          <p>These are saved predictions from the paper's LLaMA-3.1-8B models, for target materials held out from training. To plan a new composition, run the model on your own GPU (<a href="#run-locally">setup</a>) and connect it under <b>Your GPU</b>. This page does not host a model.</p>
+        </div>
+
+        <div class="instrument">
+          <div class="instrument-bar">
+            <div class="mode-switch" role="group" aria-label="Prediction source"><button id="recorded-mode" class="active" type="button" aria-pressed="true">Saved examples</button><button id="live-mode" type="button" aria-pressed="false">Your GPU</button></div>
+            <button class="connection-button" type="button" id="connection-button"><span id="connection-dot" class="connection-dot disconnected" aria-hidden="true"></span><span id="connection-label">Connect a server</span></button>
+          </div>
+          <div class="task-tabs" role="tablist" aria-label="Prediction task"><button type="button" role="tab" id="tab-msp" data-task="msp" aria-controls="task-panel" aria-selected="true"><span>Full plan</span><small>MSP</small></button><button type="button" role="tab" id="tab-pp" data-task="pp" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>Precursors</span><small>PP</small></button><button type="button" role="tab" id="tab-sop" data-task="sop" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>Operations</span><small>SOP</small></button></div>
+
+          <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-msp">
+            <form id="prediction-form" class="controls">
+              <label class="field-label" for="formula">Target composition <span id="input-task-label"></span></label>
+              <div class="formula-input-row"><input id="formula" name="formula" type="text" maxlength="480" placeholder="e.g. La0.8Sr0.2FeO3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="formula-preview input-helper" required><button class="btn btn-ink" id="predict-button" type="submit">View plan <span aria-hidden="true">→</span></button></div>
+              <div id="precursor-field" class="precursor-field" hidden><label class="field-label" for="precursor-input">Precursor set <span>Comma-separated formulas</span></label><input id="precursor-input" name="precursors" type="text" maxlength="2048" placeholder="Fe2O3, La2O3, SrCO3" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+              <div class="formula-preview" id="formula-preview" aria-live="polite"><span>Model input</span><code id="normalized-formula">—</code><div id="normalized-precursors-wrap" hidden><span>Precursors</span><code id="normalized-precursors">—</code></div><p id="normalization-note">Element order, parentheses and stoichiometry stay as entered.</p></div>
+              <p class="input-helper" id="input-helper">Choose a saved example below.</p>
+              <div class="example-row"><span class="field-label">Saved examples</span><div class="example-chips" id="example-chips" aria-label="Saved example materials"></div></div>
+              <details class="formula-help"><summary>How formulas are read</summary><p>Formulas keep their original element order and stoichiometry, as in the training data. The page only removes spaces and turns subscript digits into plain digits. It does not reduce compositions, reorder elements or expand parentheses.</p></details>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="readout">
+              <div class="results" id="results" hidden aria-live="polite" aria-atomic="false">
+                <div class="results-heading"><div><span id="source-badge" class="source-badge">Saved model output</span><h3 id="result-title">Synthesis plan</h3></div><button type="button" id="export-button" class="btn btn-small">Export JSON</button></div>
+                <div id="result-content"></div>
+                <p class="result-footnote" id="result-footnote"></p>
+              </div>
+              <div class="empty-state" id="empty-state"><p>Pick a saved example, or connect your GPU to plan a new composition.</p></div>
+            </div>
+          </div>
+          <div class="instrument-foot"><span>No synthesis context</span><span>Research predictions, not validated lab protocols</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="wrap section-grid">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="prose">
+          <p>Material synthesis planning (MSP) remains a fundamental and underexplored bottleneck in AI-driven materials discovery, as it requires not only identifying suitable precursor materials but also designing coherent sequences of synthesis operations to realize a target material. Although several AI-based approaches have been proposed to address isolated subtasks of MSP, a methodology for solving the entire MSP task has yet to be established.</p>
+          <p>We propose MSP-LLM, a structured LLM-based framework that formulates MSP as a two-stage process composed of two constituent subproblems: precursor prediction (PP) and synthesis operation prediction (SOP). Our approach introduces a discrete material class as an intermediate decision variable that organizes both tasks into a chemically consistent decision chain. For SOP, we further incorporate hierarchical precursor types as synthesis-relevant inductive biases and employ precursor constraint factorization that preserves precursor-related information in the autoregressive decoding state.</p>
+          <p>Extensive experiments show that MSP-LLM consistently outperforms existing methods on both PP and SOP, as well as on the MSP task, demonstrating an effective and scalable framework with practical potential for autonomous MSP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="method" aria-labelledby="method-title">
+      <div class="wrap section-grid">
+        <h2 id="method-title">Method</h2>
+        <div class="section-body">
+          <figure class="figure">
+            <a href="assets/figures/framework.png" target="_blank" rel="noopener" aria-label="Open the framework figure at full size"><img src="assets/figures/framework.png" width="2580" height="1015" alt="MSP-LLM framework. A Precursor Prediction LLM first classifies the target's material group and outputs a precursor set. A Synthesis Operation Prediction LLM takes the target, the predicted precursors and their hierarchical precursor types, restates the material group, precursor types and precursors, then outputs ranked synthesis operation sequences." loading="lazy" decoding="async"></a>
+            <figcaption><span class="scroll-hint">Scroll sideways, or tap to open full size. </span>Two fine-tuned LLMs work in sequence. Precursor prediction (PP) proposes the precursor set; synthesis operation prediction (SOP) then writes the operation sequence for those precursors. The text above each model shows example fine-tuning prompts.</figcaption>
+          </figure>
+          <dl class="components">
+            <div><dt>Material-class decision chain</dt><dd>Before choosing precursors, the PP model names the target's material class, one of 11 groups such as oxide, phosphate or sulfide. The SOP model does the same before writing operations, so both stages work from the same chemical family.</dd></div>
+            <div><dt>Hierarchical precursor types</dt><dd>SOP also receives the type of each precursor: carbonate, nitrate, oxide and so on. Types carry synthesis behavior. A carbonate, for example, usually needs a heating step to drive off CO₂.</dd></div>
+            <div><dt>Precursor constraint factorization</dt><dd>SOP writes out the precursor types and precursors before the operations, so this information stays in the decoding state while the operation sequence is generated. The paper calls this explicit conditioning.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="results-section" aria-labelledby="results-title">
+      <div class="wrap section-grid">
+        <h2 id="results-title">Results</h2>
+        <div class="section-body">
+          <p class="prose-lead">The models are trained and tested on 10,851 synthesis records text-mined from the literature, with a random split (Split 1) and a target-disjoint split (Split 2) whose test targets never appear in training. On Split 2, MSP-LLM with LLaMA-3.1-8B reaches <b>72.85%</b> top-1 precursor accuracy. For <b>23.23%</b> of test targets, one of its ten best synthesis plans matches the recorded precursors and operations exactly, against 5.41% for the strongest API-LLM pipeline.</p>
+          <div class="table-card">
+            <div class="table-tabs" role="tablist" aria-label="Result table">
+              <button type="button" role="tab" id="rtab-pp" data-rtab="pp" aria-controls="results-pp" aria-selected="true">Precursors <small>PP</small></button>
+              <button type="button" role="tab" id="rtab-sop" data-rtab="sop" aria-controls="results-sop" aria-selected="false" tabindex="-1">Operations <small>SOP</small></button>
+              <button type="button" role="tab" id="rtab-msp" data-rtab="msp" aria-controls="results-msp" aria-selected="false" tabindex="-1">Full plan <small>MSP</small></button>
+            </div>
+<div class="results-panel" id="results-pp" role="tabpanel" aria-labelledby="rtab-pp">
+<div class="table-scroll"><table class="results-table" aria-describedby="pp-caption">
+<caption id="pp-caption">PP performance on two dataset splits (Top-K exact match, %).</caption>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="4" scope="colgroup">Split 1 · random</th><th colspan="4" scope="colgroup" class="split-start">Split 2 · target-disjoint</th></tr>
+<tr><th scope="col">Top-1</th><th scope="col">Top-3</th><th scope="col">Top-5</th><th scope="col">Top-10</th><th scope="col" class="split-start">Top-1</th><th scope="col">Top-3</th><th scope="col">Top-5</th><th scope="col">Top-10</th></tr></thead><tbody>
+<tr class="group-row"><th colspan="9" scope="rowgroup">Specialized Models</th></tr>
+<tr><th scope="row">He et al. (2023)</th><td>53.11</td><td>60.05</td><td>61.06</td><td>63.07</td><td class="split-start">54.01</td><td>61.10</td><td>62.69</td><td>65.02</td></tr>
+<tr><th scope="row">Retrieval-Retro</th><td>60.88</td><td>69.38</td><td>70.93</td><td>74.13</td><td class="split-start">66.32</td><td>74.16</td><td>75.84</td><td>78.54</td></tr>
+<tr class="group-row"><th colspan="9" scope="rowgroup">API LLMs · few-shot prompting</th></tr>
+<tr><th scope="row">GPT-4o-mini (20-shot)</th><td>56.58</td><td>65.36</td><td>67.82</td><td>70.66</td><td class="split-start">54.85</td><td>63.40</td><td>67.91</td><td>70.34</td></tr>
+<tr><th scope="row">GPT-4o-mini (40-shot)</th><td>55.21</td><td>63.44</td><td>66.27</td><td>69.10</td><td class="split-start">55.97</td><td>64.27</td><td>67.82</td><td>71.36</td></tr>
+<tr><th scope="row">GPT-4o (20-shot)</th><td>60.05</td><td>68.56</td><td>71.76</td><td>75.05</td><td class="split-start">60.17</td><td>69.31</td><td>73.04</td><td>76.31</td></tr>
+<tr><th scope="row">GPT-4o (40-shot)</th><td>61.79</td><td>70.48</td><td>73.40</td><td>76.32</td><td class="split-start">61.57</td><td>71.27</td><td>73.97</td><td>77.05</td></tr>
+<tr><th scope="row">GPT-5.1 (20-shot)</th><td>64.72</td><td>77.42</td><td>80.53</td><td>83.27</td><td class="split-start">67.07</td><td>77.61</td><td>82.37</td><td>85.17</td></tr>
+<tr><th scope="row">GPT-5.1 (40-shot)</th><td>64.08</td><td>76.33</td><td>79.62</td><td>83.46</td><td class="split-start">66.60</td><td>77.89</td><td>82.74</td><td>86.01</td></tr>
+<tr><th scope="row">Claude Haiku 4.5 (20-shot)</th><td>55.03</td><td>68.37</td><td>74.50</td><td>78.88</td><td class="split-start">56.44</td><td>68.84</td><td>73.13</td><td>78.92</td></tr>
+<tr><th scope="row">Claude Haiku 4.5 (40-shot)</th><td>57.31</td><td>68.74</td><td>74.31</td><td>78.43</td><td class="split-start">56.53</td><td>71.64</td><td>76.12</td><td>81.81</td></tr>
+<tr class="ours"><th scope="row">MSP-LLM (Qwen-2.5-7B)</th><td class="best">71.02</td><td class="second">85.37</td><td class="second">90.49</td><td class="second">94.06</td><td class="split-start second">71.92</td><td class="second">88.62</td><td class="second">92.72</td><td class="second">95.53</td></tr>
+<tr class="ours"><th scope="row">MSP-LLM (LLaMA-3.1-8B)</th><td class="second">70.75</td><td class="best">85.56</td><td class="best">91.68</td><td class="best">94.97</td><td class="split-start best">72.85</td><td class="best">88.99</td><td class="best">93.56</td><td class="best">96.36</td></tr>
+</tbody></table></div>
+<p class="table-note">Top-<i>K</i> exact match (%). <b>Bold</b>: best · <u>underline</u>: second best.</p>
+</div>
+<div class="results-panel" id="results-sop" role="tabpanel" aria-labelledby="rtab-sop" hidden>
+<div class="table-scroll"><table class="results-table" aria-describedby="sop-caption">
+<caption id="sop-caption">SOP performance on two dataset splits.</caption>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="4" scope="colgroup">Split 1 · random</th><th colspan="4" scope="colgroup" class="split-start">Split 2 · target-disjoint</th></tr>
+<tr><th scope="col">Top-10</th><th scope="col">NED↑</th><th scope="col">LCS↑</th><th scope="col">F-1↑</th><th scope="col" class="split-start">Top-10</th><th scope="col">NED↑</th><th scope="col">LCS↑</th><th scope="col">F-1↑</th></tr></thead><tbody>
+<tr class="group-row"><th colspan="9" scope="rowgroup">Specialized Models</th></tr>
+<tr><th scope="row">Retrieval-based (He et al., 2023)</th><td>10.4</td><td>0.6072</td><td>0.7194</td><td>0.7596</td><td class="split-start">11.19</td><td>0.6030</td><td>0.7198</td><td>0.7564</td></tr>
+<tr><th scope="row">SPENDE</th><td>N/A</td><td>0.4508</td><td>0.5824</td><td>0.6013</td><td class="split-start">N/A</td><td>0.4522</td><td>0.5821</td><td>0.6010</td></tr>
+<tr class="group-row"><th colspan="9" scope="rowgroup">API LLMs · few-shot prompting</th></tr>
+<tr><th scope="row">GPT-4o-mini (20-shot)</th><td>5.85</td><td>0.5717</td><td>0.6992</td><td>0.7355</td><td class="split-start">7.09</td><td>0.5847</td><td>0.7089</td><td>0.7407</td></tr>
+<tr><th scope="row">GPT-4o-mini (40-shot)</th><td>5.94</td><td>0.5844</td><td>0.7092</td><td>0.7454</td><td class="split-start">7.93</td><td>0.5934</td><td>0.7141</td><td>0.7442</td></tr>
+<tr><th scope="row">GPT-4o (20-shot)</th><td>5.03</td><td>0.5654</td><td>0.6925</td><td>0.7219</td><td class="split-start">3.82</td><td>0.5670</td><td>0.6865</td><td>0.7166</td></tr>
+<tr><th scope="row">GPT-4o (40-shot)</th><td>4.34</td><td>0.5693</td><td>0.6890</td><td>0.7195</td><td class="split-start">4.94</td><td>0.5749</td><td>0.6924</td><td>0.7245</td></tr>
+<tr><th scope="row">GPT-5.1 (20-shot)</th><td>2.93</td><td>0.5334</td><td>0.6583</td><td>0.7101</td><td class="split-start">2.33</td><td>0.5301</td><td>0.6547</td><td>0.6968</td></tr>
+<tr><th scope="row">GPT-5.1 (40-shot)</th><td>2.74</td><td>0.5434</td><td>0.6660</td><td>0.7146</td><td class="split-start">2.33</td><td>0.5261</td><td>0.6498</td><td>0.6925</td></tr>
+<tr><th scope="row">Claude Haiku 4.5 (20-shot)</th><td>2.56</td><td>0.5534</td><td>0.6727</td><td>0.7174</td><td class="split-start">1.68</td><td>0.5439</td><td>0.6656</td><td>0.7017</td></tr>
+<tr><th scope="row">Claude Haiku 4.5 (40-shot)</th><td>4.11</td><td>0.5669</td><td>0.6801</td><td>0.7172</td><td class="split-start">3.26</td><td>0.5569</td><td>0.6730</td><td>0.7037</td></tr>
+<tr class="ours"><th scope="row">MSP-LLM (Qwen-2.5-7B)</th><td class="best">26.51</td><td class="best">0.7207</td><td class="best">0.8100</td><td class="best">0.8359</td><td class="split-start best">32.18</td><td class="second">0.7420</td><td class="best">0.8240</td><td class="second">0.8493</td></tr>
+<tr class="ours"><th scope="row">MSP-LLM (LLaMA-3.1-8B)</th><td class="best">26.51</td><td class="second">0.7174</td><td class="second">0.8075</td><td class="second">0.8353</td><td class="split-start second">31.44</td><td class="best">0.7424</td><td class="second">0.8235</td><td class="best">0.8498</td></tr>
+</tbody></table></div>
+<p class="table-note">Given the target and ground-truth precursors. Top-10 exact match (%), normalized edit distance (NED), longest common subsequence (LCS), and F1 — higher is better. All methods receive synthesis context from source-paper titles. <b>Bold</b>: best · <u>underline</u>: second best.</p>
+</div>
+<div class="results-panel" id="results-msp" role="tabpanel" aria-labelledby="rtab-msp" hidden>
+<div class="table-scroll"><table class="results-table" aria-describedby="msp-caption">
+<caption id="msp-caption">MSP performance on two dataset splits (Top-K exact match, %).</caption>
+<thead><tr><th rowspan="2" scope="col">Method</th><th colspan="4" scope="colgroup">Split 1 · random</th><th colspan="4" scope="colgroup" class="split-start">Split 2 · target-disjoint</th></tr>
+<tr><th scope="col">Top-1</th><th scope="col">Top-3</th><th scope="col">Top-5</th><th scope="col">Top-10</th><th scope="col" class="split-start">Top-1</th><th scope="col">Top-3</th><th scope="col">Top-5</th><th scope="col">Top-10</th></tr></thead><tbody>
+<tr class="group-row"><th colspan="9" scope="rowgroup">API LLMs · few-shot prompting</th></tr>
+<tr><th scope="row">GPT-4o-mini (20-shot)</th><td>0.0</td><td>0.09</td><td>0.09</td><td>0.19</td><td class="split-start">0.19</td><td>0.28</td><td>0.28</td><td>0.47</td></tr>
+<tr><th scope="row">GPT-4o-mini (40-shot)</th><td>0.0</td><td>0.0</td><td>0.09</td><td>0.09</td><td class="split-start">0.27</td><td>0.27</td><td>0.37</td><td>0.64</td></tr>
+<tr><th scope="row">GPT-4o (20-shot)</th><td>0.27</td><td>0.55</td><td>0.64</td><td>0.73</td><td class="split-start">0.47</td><td>0.47</td><td>0.47</td><td>0.56</td></tr>
+<tr><th scope="row">GPT-4o (40-shot)</th><td>0.27</td><td>0.27</td><td>0.37</td><td>0.64</td><td class="split-start">0.37</td><td>0.84</td><td>0.93</td><td>1.12</td></tr>
+<tr><th scope="row">GPT-5.1 (20-shot)</th><td>0.46</td><td>0.64</td><td>0.73</td><td>1.01</td><td class="split-start">0.65</td><td>0.75</td><td>0.75</td><td>0.75</td></tr>
+<tr><th scope="row">GPT-5.1 (40-shot)</th><td>0.55</td><td>0.64</td><td>0.64</td><td>0.73</td><td class="split-start">0.37</td><td>0.37</td><td>0.47</td><td>0.47</td></tr>
+<tr><th scope="row">Claude Haiku 4.5 (20-shot)</th><td>0.56</td><td>0.65</td><td>0.65</td><td>0.74</td><td class="split-start">0.56</td><td>0.65</td><td>0.65</td><td>0.75</td></tr>
+<tr><th scope="row">Claude Haiku 4.5 (40-shot)</th><td>0.56</td><td>0.65</td><td>0.65</td><td>0.74</td><td class="split-start">0.37</td><td>0.84</td><td>0.93</td><td>1.12</td></tr>
+<tr><th scope="row">GPT-5.1 (PP) + GPT-4o-mini (SOP)</th><td>0.91</td><td>1.65</td><td>2.01</td><td>3.75</td><td class="split-start">1.4</td><td>2.71</td><td>3.64</td><td>5.41</td></tr>
+<tr class="ours"><th scope="row">MSP-LLM (Qwen-2.5-7B)</th><td class="best">5.76</td><td class="best">10.79</td><td class="best">13.62</td><td class="best">18.56</td><td class="split-start second">6.62</td><td class="best">13.34</td><td class="best">16.79</td><td class="second">22.48</td></tr>
+<tr class="ours"><th scope="row">MSP-LLM (LLaMA-3.1-8B)</th><td class="second">4.75</td><td class="second">9.69</td><td class="second">13.35</td><td class="second">18.19</td><td class="split-start best">6.72</td><td class="second">12.12</td><td class="second">16.60</td><td class="best">23.23</td></tr>
+</tbody></table></div>
+<p class="table-note">Precursors and the full operation sequence must both match. Top-<i>K</i> exact match (%). <b>Bold</b>: best · <u>underline</u>: second best.</p>
+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="run-locally" aria-labelledby="local-title">
+      <div class="wrap section-grid">
+        <h2 id="local-title">Run locally</h2>
+        <div class="section-body local-grid">
+          <div class="local-copy">
+            <p>New compositions run on your own hardware. The starter is a small inference server plus this page; the model weights come from Hugging Face.</p>
+            <ol class="steps">
+              <li><b>Check the requirements.</b> Linux, Python 3.10 or 3.11, and an NVIDIA GPU with about 8 GB free. Accept the <a href="https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct" target="_blank" rel="noopener noreferrer">Llama 3.1 terms</a> on Hugging Face first.</li>
+              <li><b>Download the starter</b> and unzip it.</li>
+              <li><b>Install and fetch the weights.</b> <code>setup.sh</code> builds a local environment; <code>get_weights.sh</code> downloads both adapters from Hugging Face. <button id="checkpoint-button" class="inline-link" type="button">Which adapters?</button></li>
+              <li><b>Start the server</b> and open <code>http://127.0.0.1:8000</code>. The same page runs there with live predictions.</li>
+            </ol>
+            <a id="starter-download" class="btn btn-ink" href="downloads/msp-llm-starter.zip" download>Download the starter (.zip)</a>
+          </div>
+          <div class="code-card">
+            <div class="code-bar"><span>Terminal</span><button id="copy-setup" type="button" aria-label="Copy the commands">Copy</button></div>
+            <pre><code id="setup-code">cd msp-llm-starter
+bash demo_server/setup.sh
+.venv/bin/hf auth login
+bash demo_server/get_weights.sh
+bash demo_server/run.sh</code></pre>
+            <p class="code-note">To use the server from this page instead, put it behind HTTPS and set <code>MSP_ALLOWED_ORIGINS</code> to this site's address. Details are in <code>demo_server/README.md</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section" id="citation" aria-labelledby="citation-title">
+      <div class="wrap section-grid">
+        <h2 id="citation-title">Cite</h2>
+        <div class="section-body">
+          <div class="code-card">
+            <div class="code-bar"><span>BibTeX</span><button id="copy-bibtex" type="button" aria-label="Copy BibTeX">Copy</button></div>
+            <pre><code id="bibtex">@inproceedings{nohmsp,
+  title={MSP-LLM: A Structured Large Language Model Framework for Inorganic Material Synthesis Planning},
+  author={Noh, Heewoong and Na, Gyoung S and Lee, Namkyeong and Park, Chanyoung},
+  booktitle={The Fortieth Annual Conference on Neural Information Processing Systems}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="wordmark">MSP-LLM</span>
+      <p>Predictions are research outputs. Check them with an expert before taking them into the lab. Built with Llama.</p>
+      <a href="https://github.com/HeewoongNoh/MSP-LLM" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+
+  <dialog id="connection-dialog" aria-labelledby="connection-title"><div class="dialog-heading"><span class="dialog-kicker">Your GPU</span><button type="button" class="close-button" data-close="connection-dialog" aria-label="Close">×</button></div><h2 id="connection-title">Connect your server</h2><p class="dialog-intro">Use a server running the MSP-LLM starter. From this hosted page the server needs an HTTPS address, with <code>MSP_ALLOWED_ORIGINS</code> set to this site. For a server on your own machine, open its built-in page at <code>http://127.0.0.1:8000</code> instead.</p><form id="connection-form"><label class="field-label" for="server-url">Server address</label><input id="server-url" type="url" placeholder="https://your-server.example" autocomplete="url" required><label class="field-label" for="server-key">API key <span>Only if your server requires one</span></label><input id="server-key" type="password" placeholder="Your server API key" autocomplete="off"><p class="input-helper">The key is kept only in this tab and sent only to your server.</p><p id="connection-status" class="form-status" role="status" aria-live="polite"></p><div class="dialog-actions"><button id="disconnect-button" type="button" class="btn">Disconnect</button><button id="connect-submit" type="submit" class="btn btn-ink">Connect</button></div></form></dialog>
+
+  <dialog id="checkpoint-dialog" aria-labelledby="checkpoint-title"><div class="dialog-heading"><span class="dialog-kicker">Model weights</span><button type="button" class="close-button" data-close="checkpoint-dialog" aria-label="Close">×</button></div><h2 id="checkpoint-title">Two adapters, one base model</h2><p class="dialog-intro">The demo uses LoRA adapters on <code>meta-llama/Meta-Llama-3.1-8B-Instruct</code>, trained on Split 2 with seed 42.</p><dl class="checkpoint-list"><div><dt>PP</dt><dd>Precursor prediction. The PP model reported in the paper.</dd></div><div><dt>SOP</dt><dd>Synthesis operation prediction, trained without synthesis context, because the demo only takes a formula.</dd></div></dl><p><code>bash demo_server/get_weights.sh</code> downloads both into <code>demo_server/weights/</code>. You can also download them yourself:</p><pre class="dialog-code"><code>hf download HeewoongNoh/Llama-3.1-8B-MSP-LLM-adapters --local-dir demo_server/weights</code></pre><div class="dialog-actions"><a class="btn" href="https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct" target="_blank" rel="noopener noreferrer">Base model ↗</a><a class="btn btn-ink" href="https://huggingface.co/HeewoongNoh/Llama-3.1-8B-MSP-LLM-adapters" target="_blank" rel="noopener noreferrer">Adapters ↗</a></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

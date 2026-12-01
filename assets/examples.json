@@ -1,0 +1,975 @@
+[
+  {
+    "formula": "La0.8Sr0.2FeO3",
+    "material_group": "oxide",
+    "pp_candidates": [
+      {
+        "rank": 1,
+        "precursors": [
+          "Fe2O3",
+          "La2O3",
+          "SrCO3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 2,
+        "precursors": [
+          "Fe2O3",
+          "La(OH)3",
+          "SrCO3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 3,
+        "precursors": [
+          "Fe2O3",
+          "La(NO3)3",
+          "Sr(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 4,
+        "precursors": [
+          "Fe2O3",
+          "La2O3",
+          "SrO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 5,
+        "precursors": [
+          "Fe2O3",
+          "La2O3",
+          "SrO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 6,
+        "precursors": [
+          "Fe2O3",
+          "La2O3",
+          "Sr(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 7,
+        "precursors": [
+          "Fe3O4",
+          "La2O3",
+          "SrCO3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 8,
+        "precursors": [
+          "Fe(NO3)3",
+          "La(NO3)3",
+          "Sr(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 9,
+        "precursors": [
+          "Fe2O3",
+          "La(OH)3",
+          "Sr(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 10,
+        "precursors": [
+          "Fe",
+          "La2O3",
+          "SrCO3"
+        ],
+        "material_group": "oxide"
+      }
+    ],
+    "sop_candidates": [
+      {
+        "rank": 1,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 2,
+        "operations": [
+          "mixing",
+          "heating"
+        ]
+      },
+      {
+        "rank": 3,
+        "operations": [
+          "mixing"
+        ]
+      },
+      {
+        "rank": 4,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing"
+        ]
+      },
+      {
+        "rank": 5,
+        "operations": [
+          "mixing",
+          "heating",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 6,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 7,
+        "operations": [
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 8,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering",
+          "mixing"
+        ]
+      },
+      {
+        "rank": 9,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering",
+          "quenching"
+        ]
+      },
+      {
+        "rank": 10,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "heating"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "recorded",
+      "split": "Split 2",
+      "backbone": "LLaMA-3.1-8B",
+      "pp_seed": 42,
+      "sop_seed": 42,
+      "context": false,
+      "pp_top1_conditioned": true,
+      "conditioning_provenance": "Recorded SOP input exactly matches the displayed PP top-1 precursor set.",
+      "variant": "MSP-LLM with no-context SOP"
+    }
+  },
+  {
+    "formula": "Ba4ZnTi11O27",
+    "material_group": "oxide",
+    "pp_candidates": [
+      {
+        "rank": 1,
+        "precursors": [
+          "BaCO3",
+          "TiO2",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 2,
+        "precursors": [
+          "BaCO3",
+          "BaTiO3",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 3,
+        "precursors": [
+          "Ba(NO3)2",
+          "TiO2",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 4,
+        "precursors": [
+          "BaO",
+          "TiO2",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 5,
+        "precursors": [
+          "Ba(NO3)2",
+          "TiO2",
+          "Zn(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 6,
+        "precursors": [
+          "BaO2",
+          "TiO2",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 7,
+        "precursors": [
+          "BaTiO3",
+          "TiO2",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 8,
+        "precursors": [
+          "Ba(CH3COO)2",
+          "TiO2",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 9,
+        "precursors": [
+          "BaCO3",
+          "Ti2O3",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 10,
+        "precursors": [
+          "BaTiO3",
+          "ZnO"
+        ],
+        "material_group": "oxide"
+      }
+    ],
+    "sop_candidates": [
+      {
+        "rank": 1,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 2,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 3,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 4,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 5,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 6,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 7,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing"
+        ]
+      },
+      {
+        "rank": 8,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 9,
+        "operations": [
+          "mixing"
+        ]
+      },
+      {
+        "rank": 10,
+        "operations": [
+          "mixing",
+          "drying",
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "recorded",
+      "split": "Split 2",
+      "backbone": "LLaMA-3.1-8B",
+      "pp_seed": 42,
+      "sop_seed": 42,
+      "context": false,
+      "pp_top1_conditioned": true,
+      "conditioning_provenance": "Recorded SOP input exactly matches the displayed PP top-1 precursor set.",
+      "variant": "MSP-LLM with no-context SOP"
+    }
+  },
+  {
+    "formula": "Pr0.9MnO3",
+    "material_group": "oxide",
+    "pp_candidates": [
+      {
+        "rank": 1,
+        "precursors": [
+          "MnO2",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 2,
+        "precursors": [
+          "MnCO3",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 3,
+        "precursors": [
+          "Mn2O3",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 4,
+        "precursors": [
+          "Mn3O4",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 5,
+        "precursors": [
+          "Mn(CH3COO)2",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 6,
+        "precursors": [
+          "Mn(NO3)2",
+          "Pr(NO3)3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 7,
+        "precursors": [
+          "MnO",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 8,
+        "precursors": [
+          "MnO2",
+          "Pr2O3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 9,
+        "precursors": [
+          "Mn2O3",
+          "Pr2O3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 10,
+        "precursors": [
+          "Mn(NO3)2",
+          "Pr6O11"
+        ],
+        "material_group": "oxide"
+      }
+    ],
+    "sop_candidates": [
+      {
+        "rank": 1,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 2,
+        "operations": [
+          "mixing",
+          "heating",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 3,
+        "operations": [
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 4,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering",
+          "quenching"
+        ]
+      },
+      {
+        "rank": 5,
+        "operations": [
+          "mixing",
+          "shaping",
+          "sintering",
+          "quenching"
+        ]
+      },
+      {
+        "rank": 6,
+        "operations": [
+          "mixing"
+        ]
+      },
+      {
+        "rank": 7,
+        "operations": [
+          "mixing",
+          "heating",
+          "shaping",
+          "sintering",
+          "quenching"
+        ]
+      },
+      {
+        "rank": 8,
+        "operations": [
+          "heating",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 9,
+        "operations": [
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 10,
+        "operations": [
+          "mixing",
+          "sintering"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "recorded",
+      "split": "Split 2",
+      "backbone": "LLaMA-3.1-8B",
+      "pp_seed": 42,
+      "sop_seed": 42,
+      "context": false,
+      "pp_top1_conditioned": true,
+      "conditioning_provenance": "Recorded SOP input exactly matches the displayed PP top-1 precursor set.",
+      "variant": "MSP-LLM with no-context SOP"
+    }
+  },
+  {
+    "formula": "CaTiO3",
+    "material_group": "oxide",
+    "pp_candidates": [
+      {
+        "rank": 1,
+        "precursors": [
+          "CaCO3",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 2,
+        "precursors": [
+          "CaO",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 3,
+        "precursors": [
+          "Ca(NO3)2",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 4,
+        "precursors": [
+          "Ca2P2O7",
+          "CaCO3",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 5,
+        "precursors": [
+          "Ca(OH)2",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 6,
+        "precursors": [
+          "Ca(CH3COO)2",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 7,
+        "precursors": [
+          "Ca(NO3)2",
+          "Ti(OC4H9)4"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 8,
+        "precursors": [
+          "CaCO3",
+          "Ti2O3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 9,
+        "precursors": [
+          "Ca2P2O7",
+          "CaO",
+          "TiO2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 10,
+        "precursors": [
+          "CaCO3",
+          "Ti"
+        ],
+        "material_group": "oxide"
+      }
+    ],
+    "sop_candidates": [
+      {
+        "rank": 1,
+        "operations": [
+          "mixing"
+        ]
+      },
+      {
+        "rank": 2,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing"
+        ]
+      },
+      {
+        "rank": 3,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating"
+        ]
+      },
+      {
+        "rank": 4,
+        "operations": [
+          "mixing",
+          "heating"
+        ]
+      },
+      {
+        "rank": 5,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing"
+        ]
+      },
+      {
+        "rank": 6,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing",
+          "heating"
+        ]
+      },
+      {
+        "rank": 7,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 8,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 9,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 10,
+        "operations": [
+          "heating"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "recorded",
+      "split": "Split 2",
+      "backbone": "LLaMA-3.1-8B",
+      "pp_seed": 42,
+      "sop_seed": 42,
+      "context": false,
+      "pp_top1_conditioned": true,
+      "conditioning_provenance": "Recorded SOP input exactly matches the displayed PP top-1 precursor set.",
+      "variant": "MSP-LLM with no-context SOP"
+    }
+  },
+  {
+    "formula": "MgAl2O4",
+    "material_group": "oxide",
+    "pp_candidates": [
+      {
+        "rank": 1,
+        "precursors": [
+          "Al2O3",
+          "MgO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 2,
+        "precursors": [
+          "Al2O3",
+          "MgCO3"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 3,
+        "precursors": [
+          "Al2O3",
+          "Mg(OH)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 4,
+        "precursors": [
+          "Al(OH)3",
+          "Mg(OH)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 5,
+        "precursors": [
+          "Al2O3",
+          "Mg"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 6,
+        "precursors": [
+          "Al",
+          "Mg"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 7,
+        "precursors": [
+          "Al(NO3)3",
+          "Mg(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 8,
+        "precursors": [
+          "Al(OH)3",
+          "MgO"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 9,
+        "precursors": [
+          "Al2O3",
+          "Mg(NO3)2"
+        ],
+        "material_group": "oxide"
+      },
+      {
+        "rank": 10,
+        "precursors": [
+          "Al(OH)3",
+          "MgCO3"
+        ],
+        "material_group": "oxide"
+      }
+    ],
+    "sop_candidates": [
+      {
+        "rank": 1,
+        "operations": [
+          "mixing"
+        ]
+      },
+      {
+        "rank": 2,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating"
+        ]
+      },
+      {
+        "rank": 3,
+        "operations": [
+          "mixing",
+          "drying"
+        ]
+      },
+      {
+        "rank": 4,
+        "operations": [
+          "mixing",
+          "heating"
+        ]
+      },
+      {
+        "rank": 5,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "mixing",
+          "shaping",
+          "sintering"
+        ]
+      },
+      {
+        "rank": 6,
+        "operations": [
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 7,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 8,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing",
+          "drying",
+          "mixing",
+          "shaping"
+        ]
+      },
+      {
+        "rank": 9,
+        "operations": [
+          "mixing",
+          "drying",
+          "heating",
+          "mixing"
+        ]
+      },
+      {
+        "rank": 10,
+        "operations": [
+          "mixing",
+          "heating",
+          "mixing"
+        ]
+      }
+    ],
+    "source": {
+      "kind": "recorded",
+      "split": "Split 2",
+      "backbone": "LLaMA-3.1-8B",
+      "pp_seed": 42,
+      "sop_seed": 42,
+      "context": false,
+      "pp_top1_conditioned": true,
+      "conditioning_provenance": "Recorded SOP input exactly matches the displayed PP top-1 precursor set.",
+      "variant": "MSP-LLM with no-context SOP"
+    }
+  }
+]
